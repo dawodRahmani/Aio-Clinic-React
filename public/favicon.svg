@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4f46e5"/>
+            <stop offset="50%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+    </defs>
+    <rect x="8" y="8" width="184" height="184" rx="44" fill="url(#fg)"/>
+    <text x="66" y="135" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="100" fill="white" text-anchor="middle" letter-spacing="-4">T</text>
+    <text x="138" y="135" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="100" fill="rgba(255,255,255,0.85)" text-anchor="middle" letter-spacing="-4">R</text>
+    <rect x="94" y="148" width="12" height="12" rx="2" fill="#f59e0b" transform="rotate(45 100 154)"/>
+</svg>

@@ -1,0 +1,336 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ========================================
+   LIGHT MODE — Modern Slate + Indigo
+   ======================================== */
+:root {
+    /* Base */
+    --background: #fafafa;
+    --foreground: #0f172a;
+
+    /* Cards */
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+
+    /* Popover */
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+
+    /* Primary — Indigo */
+    --primary: #4f46e5;
+    --primary-foreground: #ffffff;
+
+    /* Secondary — Soft Slate */
+    --secondary: #f1f5f9;
+    --secondary-foreground: #334155;
+
+    /* Muted */
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+
+    /* Accent — Light Indigo */
+    --accent: #eef2ff;
+    --accent-foreground: #3730a3;
+
+    /* Destructive — Rose */
+    --destructive: #e11d48;
+    --destructive-foreground: #e11d48;
+
+    /* Borders & Inputs */
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #4f46e5;
+
+    /* Charts */
+    --chart-1: #4f46e5;
+    --chart-2: #f59e0b;
+    --chart-3: #10b981;
+    --chart-4: #ec4899;
+    --chart-5: #8b5cf6;
+
+    --radius: 0.75rem;
+
+    /* Sidebar — Dark Charcoal */
+    --sidebar: #1e293b;
+    --sidebar-foreground: #e2e8f0;
+    --sidebar-primary: #818cf8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #334155;
+    --sidebar-accent-foreground: #f1f5f9;
+    --sidebar-border: #334155;
+    --sidebar-ring: #818cf8;
+}
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+.dark {
+    /* Base */
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+
+    /* Cards */
+    --card: #1e293b;
+    --card-foreground: #f1f5f9;
+
+    /* Popover */
+    --popover: #1e293b;
+    --popover-foreground: #f1f5f9;
+
+    /* Primary — Bright Indigo */
+    --primary: #818cf8;
+    --primary-foreground: #0f172a;
+
+    /* Secondary — Dark Slate */
+    --secondary: #1e293b;
+    --secondary-foreground: #cbd5e1;
+
+    /* Muted */
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+
+    /* Accent — Deep Indigo */
+    --accent: #312e81;
+    --accent-foreground: #c7d2fe;
+
+    /* Destructive — Rose */
+    --destructive: #9f1239;
+    --destructive-foreground: #fda4af;
+
+    /* Borders & Inputs */
+    --border: #334155;
+    --input: #334155;
+    --ring: #818cf8;
+
+    /* Charts */
+    --chart-1: #818cf8;
+    --chart-2: #fbbf24;
+    --chart-3: #34d399;
+    --chart-4: #f472b6;
+    --chart-5: #a78bfa;
+
+    /* Sidebar — Deeper Charcoal */
+    --sidebar: #0f172a;
+    --sidebar-foreground: #e2e8f0;
+    --sidebar-primary: #818cf8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1e293b;
+    --sidebar-accent-foreground: #f1f5f9;
+    --sidebar-border: #1e293b;
+    --sidebar-ring: #818cf8;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        direction: rtl;
+    }
+
+    html[dir='ltr'] {
+        direction: ltr;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Vazirmatn', var(--font-sans);
+    }
+}
+
+/* RTL-specific overrides */
+[dir='rtl'] .ml-auto {
+    margin-left: unset;
+    margin-right: auto;
+}
+
+[dir='rtl'] .ml-1 {
+    margin-left: unset;
+    margin-right: 0.25rem;
+}
+
+[dir='rtl'] .space-x-3 > :not(:first-child) {
+    margin-left: unset;
+    margin-right: 0.75rem;
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+    /* Hide everything except the print area */
+    body * {
+        visibility: hidden;
+    }
+
+    .print-area,
+    .print-area * {
+        visibility: visible !important;
+    }
+
+    .print-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 80mm;
+        margin: 0 auto;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    /* Hide non-print elements */
+    .no-print,
+    nav,
+    aside,
+    header,
+    footer,
+    button,
+    .sidebar,
+    [data-sidebar] {
+        display: none !important;
+    }
+
+    /* Receipt table styles */
+    .print-area table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .print-area th,
+    .print-area td {
+        padding: 2px 4px;
+        text-align: start;
+        font-size: 11px;
+    }
+
+    .print-area .receipt-divider {
+        border-top: 1px dashed #000;
+        margin: 6px 0;
+    }
+
+    .print-area .receipt-header {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .print-area .receipt-footer {
+        text-align: center;
+        margin-top: 8px;
+        font-size: 10px;
+    }
+
+    /* Remove colors and shadows for print */
+    .print-area * {
+        color: #000 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    @page {
+        size: 80mm auto;
+        margin: 2mm;
+    }
+}
+
+@media print {
+    body.printing-payslip * {
+        visibility: hidden;
+    }
+
+    body.printing-payslip .payslip-area,
+    body.printing-payslip .payslip-area * {
+        visibility: visible !important;
+    }
+
+    body.printing-payslip .payslip-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 148mm;
+        margin: 0 auto;
+        padding: 10mm;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #000 !important;
+        background: #fff !important;
+        direction: rtl;
+    }
+
+    body.printing-payslip .payslip-area * {
+        color: #000 !important;
+        box-shadow: none !important;
+    }
+
+    @page {
+        size: A5;
+        margin: 10mm;
+    }
+}
