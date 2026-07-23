@@ -16,17 +16,6 @@ From address	info@shafakhana.af
 From name	AIO Clinic (or کلینیک آیو)
 
 
- 
-
-
-
-
-
-
-
-->
-
-
 add some loaders for later 
 
 

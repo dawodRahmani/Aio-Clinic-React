@@ -136,7 +136,7 @@
                 @endif
                 <div>
                     <div class="clinic-name">{{ $clinicName }}</div>
-                    @if ($clinicNameEn)
+                    @if ($clinicNameEn && $clinicNameEn !== $clinicName)
                         <div class="clinic-sub">{{ $clinicNameEn }}</div>
                     @endif
                     @foreach ($specialtyLines as $line)

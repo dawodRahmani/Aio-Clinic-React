@@ -641,7 +641,7 @@ export default function ClinicSettings() {
 
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Globe className="size-3.5" />
-                        {t('app.name')}
+                        {data.clinic_name || t('app.name')}
                     </div>
                 </div>
 

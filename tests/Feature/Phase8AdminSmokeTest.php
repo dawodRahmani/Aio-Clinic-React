@@ -239,6 +239,17 @@ class Phase8AdminSmokeTest extends TestCase
         $this->assertSame('کلینیک آزمایشی', $setting->clinic_name);
         $this->assertSame('AD', $setting->calendar_type);
 
+        // The single name field is mirrored to the Dari column so the saved
+        // name is what shows everywhere (app shell + printed documents).
+        $this->assertSame('کلینیک آزمایشی', $setting->clinic_name_dari);
+
+        // The shared prop the sidebar reads reflects the saved name, and the
+        // Settings form pre-fills with it (no stale mismatch).
+        $dashboard = $this->actingAs($admin)->get('/dashboard')->viewData('page')['props'];
+        $this->assertSame('کلینیک آزمایشی', $dashboard['clinicName']);
+        $clinicPage = $this->actingAs($admin)->get('/settings/clinic')->viewData('page')['props'];
+        $this->assertSame('کلینیک آزمایشی', $clinicPage['clinic']['clinic_name']);
+
         // Invalid calendar type rejected.
         $this->actingAs($admin)->patch('/settings/clinic', [
             'clinic_name' => 'X',

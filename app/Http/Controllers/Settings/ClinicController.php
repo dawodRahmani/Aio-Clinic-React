@@ -27,8 +27,10 @@ class ClinicController extends Controller
         return Inertia::render('settings/clinic', [
             'logoUrl' => $this->currentLogoUrl(),
             // DCMIS Settings screen: clinic identity + calendar preference.
+            // update() mirrors the single name field into both columns, so this
+            // shows the saved name (fall back to the Dari column for old rows).
             'clinic' => [
-                'clinic_name' => $setting?->clinic_name,
+                'clinic_name' => $setting?->clinic_name ?: $setting?->clinic_name_dari,
                 'clinic_address' => $setting?->clinic_address,
                 'phone_number' => $setting?->phone_number,
                 'email' => $setting?->email,
@@ -51,6 +53,13 @@ class ClinicController extends Controller
         ]);
 
         $setting = Setting::first() ?? new Setting;
+
+        // The Settings form has a single "clinic name" field, but the app and
+        // the printed documents display clinic_name_dari (preferred) → clinic_name.
+        // Mirror the one field into both columns so what you save is exactly
+        // what shows everywhere (and the stale imported Dari name is replaced).
+        $data['clinic_name_dari'] = $data['clinic_name'];
+
         $setting->fill($data)->save();
 
         return back()->with('success', 'Clinic settings saved.');
