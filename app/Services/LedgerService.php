@@ -16,9 +16,10 @@ class LedgerService
         float $amount,
         string $direction,
         ?string $category = null,
+        ?string $date = null,
     ): LedgerEntry {
         return LedgerEntry::create([
-            'date' => now()->toDateString(),
+            'date' => $date ?? now()->toDateString(),
             'type' => $type,
             'reference' => $reference,
             'description' => $description,

@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Salary extends Model
 {
     protected $fillable = [
         'employee_id', 'month', 'base_amount', 'bonuses', 'deductions',
-        'leave_deductions', 'absence_deductions',
-        'amount', 'status', 'payment_date', 'notes',
+        'advance_deductions', 'leave_deductions', 'absence_deductions',
+        'amount', 'paid_amount', 'status', 'payment_date', 'notes',
     ];
 
     protected $casts = [
@@ -20,5 +21,10 @@ class Salary extends Model
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
+    }
+
+    public function advances(): HasMany
+    {
+        return $this->hasMany(EmployeeAdvance::class);
     }
 }

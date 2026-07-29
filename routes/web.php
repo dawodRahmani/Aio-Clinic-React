@@ -11,6 +11,7 @@ use App\Http\Controllers\DentalChartController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\DrugController;
 use App\Http\Controllers\DrugFormController;
+use App\Http\Controllers\EmployeeAdvanceController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EmployeeLeaveController;
 use App\Http\Controllers\ExpenseController;
@@ -28,6 +29,7 @@ use App\Http\Controllers\OrthoController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientFileController;
 use App\Http\Controllers\PatientReportController;
+use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PerioChartController;
 use App\Http\Controllers\PermissionController;
@@ -349,6 +351,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('permission:employees.delete')->name('employees.destroy');
         Route::get('employees/{employee}/salary', [EmployeeController::class, 'salary'])->name('employees.salary');
 
+        // Employee advances (cash given ahead of payroll, deducted next cycle)
+        Route::post('employees/{employee}/advances', [EmployeeAdvanceController::class, 'store'])->middleware('permission:employees.edit')->name('employees.advances.store');
+        Route::delete('employee-advances/{advance}', [EmployeeAdvanceController::class, 'destroy'])->middleware('permission:employees.edit')->name('employees.advances.destroy');
+
         // Employee leaves (paid/unpaid)
         Route::post('employees/{employee}/leaves', [EmployeeLeaveController::class, 'store'])->middleware('permission:employees.edit')->name('employees.leaves.store');
         Route::patch('employee-leaves/{leave}', [EmployeeLeaveController::class, 'update'])->middleware('permission:employees.edit')->name('employees.leaves.update');
@@ -381,6 +387,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('salaries/{salary}', [SalaryController::class, 'update'])->middleware('permission:salaries.edit')->name('salaries.update');
         Route::delete('salaries/{salary}', [SalaryController::class, 'destroy'])->middleware('permission:salaries.delete')->name('salaries.destroy');
         Route::patch('salaries/{salary}/pay', [SalaryController::class, 'markAsPaid'])->middleware('permission:salaries.edit')->name('salaries.pay');
+    });
+
+    // ── Payroll (monthly generation, roster & payslip) ─────────
+    Route::middleware('permission:salaries.view')->group(function () {
+        Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
+        Route::get('payroll/roster', [PayrollController::class, 'roster'])->name('payroll.roster');
+        Route::post('payroll/generate', [PayrollController::class, 'generate'])->middleware('permission:salaries.create')->name('payroll.generate');
+        Route::patch('payroll/{salary}', [PayrollController::class, 'update'])->middleware('permission:salaries.edit')->name('payroll.update');
+        Route::patch('payroll/{salary}/pay', [PayrollController::class, 'pay'])->middleware('permission:salaries.edit')->name('payroll.pay');
+        Route::patch('payroll/{salary}/reset', [PayrollController::class, 'resetPayment'])->middleware('permission:salaries.edit')->name('payroll.reset');
+        Route::delete('payroll/{salary}', [PayrollController::class, 'destroy'])->middleware('permission:salaries.delete')->name('payroll.destroy');
+        Route::get('payroll/{salary}/payslip', [PayrollController::class, 'payslip'])->name('payroll.payslip');
     });
 
     // ── Accounting ─────────────────────────────────────────────

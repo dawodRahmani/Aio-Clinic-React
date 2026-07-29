@@ -25,6 +25,20 @@ class Employee extends Model
         return $this->hasMany(Salary::class);
     }
 
+    public function advances(): HasMany
+    {
+        return $this->hasMany(EmployeeAdvance::class);
+    }
+
+    /** Sum still owed across outstanding advances (amount − repaid_amount). */
+    public function outstandingAdvanceTotal(): int
+    {
+        return (int) $this->advances()
+            ->where('status', 'outstanding')
+            ->selectRaw('COALESCE(SUM(amount - repaid_amount), 0) as total')
+            ->value('total');
+    }
+
     public function shift(): BelongsTo
     {
         return $this->belongsTo(Shift::class);

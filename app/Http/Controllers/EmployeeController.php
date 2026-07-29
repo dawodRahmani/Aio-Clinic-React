@@ -139,11 +139,30 @@ class EmployeeController extends Controller
                 'notes' => $l->notes,
             ]);
 
+        $advances = $employee->advances()
+            ->orderByDesc('advance_date')
+            ->orderByDesc('id')
+            ->get()
+            ->map(fn ($a) => [
+                'id' => $a->id,
+                'employee_id' => $a->employee_id,
+                'amount' => (int) $a->amount,
+                'repaid_amount' => (int) $a->repaid_amount,
+                'remaining' => $a->remaining(),
+                'advance_date' => $a->advance_date->toDateString(),
+                'reason' => $a->reason,
+                'status' => $a->status,
+                'deducted_in_month' => $a->deducted_in_month,
+                'notes' => $a->notes,
+            ]);
+
         return Inertia::render('employees/salary', [
             'employee' => $this->format($employee),
             'salaries' => $salaries,
             'autoDeductions' => $autoDeductions,
             'leaves' => $leaves,
+            'advances' => $advances,
+            'outstandingAdvanceTotal' => $employee->outstandingAdvanceTotal(),
         ]);
     }
 
